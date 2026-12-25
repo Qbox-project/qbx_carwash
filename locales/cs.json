@@ -1,4 +1,6 @@
 {
+    "wash_prompt": "Umýt auto za $%s",
+    "wash_prompt_dt": "~g~E~w~ - Umýt auto za $%s",
     "washing": "Vozidlo se myje...",
     "canceled": "Zrušeno...",
     "not_dirty": "Vozidlo není špinavé",
