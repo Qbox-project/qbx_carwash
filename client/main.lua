@@ -33,6 +33,15 @@ local function createCarWashBlip(coords)
     EndTextCommandSetBlipName(carWash)
 end
 
+local function startWash()
+    if GetVehicleDirtLevel(cache.vehicle) <= config.dirtLevel then
+        exports.qbx_core:Notify(locale('not_dirty'), 'error')
+        return
+    end
+
+    TriggerServerEvent('qbx_carwash:server:startWash', NetworkGetNetworkIdFromEntity(cache.vehicle))
+end
+
 for i = 1, #config.locations do
     local coords = config.locations[i]
     createCarWashBlip(coords)
@@ -47,7 +56,7 @@ for i = 1, #config.locations do
                     icon = 'fas fa-car-on',
                     onSelect = function()
                         if not cache.vehicle then return end
-                        TriggerServerEvent('qbx_carwash:server:startWash', NetworkGetNetworkIdFromEntity(cache.vehicle))
+                        startWash()
                     end,
                 },
             },
@@ -61,12 +70,7 @@ for i = 1, #config.locations do
                 if not lib.progressActive() then
                     qbx.drawText3d({text = locale('wash_prompt_dt', price), coords = coords})
                     if IsControlJustPressed(0, 38) then
-                        if GetVehicleDirtLevel(cache.vehicle) > config.dirtLevel then
-                            local netId = NetworkGetNetworkIdFromEntity(cache.vehicle)
-                            TriggerServerEvent('qbx_carwash:server:startWash', netId)
-                        else
-                            exports.qbx_core:Notify(locale('not_dirty'), 'error')
-                        end
+                        startWash()
                     end
                 else
                     qbx.drawText3d({text = locale('not_available'), coords = coords})
